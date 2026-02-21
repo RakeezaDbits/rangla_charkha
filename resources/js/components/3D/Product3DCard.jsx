@@ -35,7 +35,7 @@ export default function Product3DCard({ product, position, index }) {
       <mesh castShadow receiveShadow>
         <boxGeometry args={[2.2, 3, 0.2]} />
         <meshStandardMaterial
-          color={hovered ? '#c8a97e' : '#1a1a1a'}
+          color={hovered ? '#DC5960' : '#1a1a1a'}
           emissive={hovered ? '#332211' : '#000000'}
           roughness={0.3}
           metalness={0.1}
@@ -44,7 +44,7 @@ export default function Product3DCard({ product, position, index }) {
 
       <mesh position={[0, 0, 0.11]}>
         <boxGeometry args={[2.15, 2.95, 0.02]} />
-        <meshStandardMaterial color="#c8a97e" emissive="#332211" />
+        <meshStandardMaterial color="#DC5960" emissive="#332211" />
       </mesh>
 
       <mesh position={[0, 0.2, 0.2]}>
@@ -56,7 +56,7 @@ export default function Product3DCard({ product, position, index }) {
         {product.name}
       </Text>
 
-      <Text position={[0, -1.5, 0.2]} fontSize={0.15} color="#c8a97e" anchorX="center" anchorY="middle">
+      <Text position={[0, -1.5, 0.2]} fontSize={0.15} color="#DC5960" anchorX="center" anchorY="middle">
         Rs {product.effective_price?.toLocaleString?.() ?? product.effective_price}
       </Text>
 
@@ -80,7 +80,7 @@ export default function Product3DCard({ product, position, index }) {
               position={[Math.sin(i * 1.2) * 1.5, Math.cos(i * 1.2) * 1.5, 0.5]}
             >
               <sphereGeometry args={[0.03, 8]} />
-              <meshStandardMaterial color="#c8a97e" emissive="#c8a97e" />
+              <meshStandardMaterial color="#DC5960" emissive="#DC5960" />
             </mesh>
           ))}
         </group>
@@ -95,7 +95,7 @@ export default function Product3DCard({ product, position, index }) {
             color: 'white',
             padding: '10px',
             borderRadius: '10px',
-            border: '1px solid #c8a97e',
+            border: '1px solid #DC5960',
             pointerEvents: 'none',
             width: '200px',
             textAlign: 'center',

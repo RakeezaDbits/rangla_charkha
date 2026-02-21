@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const GCOLS = ['rgba(200,169,126,', 'rgba(232,201,158,', 'rgba(180,140,100,'];
+const GCOLS = ['rgba(220,89,96,', 'rgba(232,122,128,', 'rgba(192,70,76,'];
 const RAY_COUNT = 8;
 
 class Particle {
@@ -106,9 +106,9 @@ export default function ParticleRaysBg() {
                 rX.translate(cx, cy);
                 rX.rotate(ang);
                 const g = rX.createLinearGradient(0, 0, len, 0);
-                g.addColorStop(0, `rgba(200,169,126,${a * 3})`);
-                g.addColorStop(0.35, `rgba(200,169,126,${a})`);
-                g.addColorStop(1, 'rgba(200,169,126,0)');
+                g.addColorStop(0, `rgba(220,89,96,${a * 3})`);
+                g.addColorStop(0.35, `rgba(220,89,96,${a})`);
+                g.addColorStop(1, 'rgba(220,89,96,0)');
                 rX.fillStyle = g;
                 rX.beginPath();
                 rX.moveTo(0, -w / 2);
@@ -133,7 +133,7 @@ export default function ParticleRaysBg() {
                         pX.beginPath();
                         pX.moveTo(parts[i].x, parts[i].y);
                         pX.lineTo(parts[j].x, parts[j].y);
-                        pX.strokeStyle = `rgba(200,169,126,${(1 - d / 85) * 0.07})`;
+                        pX.strokeStyle = `rgba(220,89,96,${(1 - d / 85) * 0.07})`;
                         pX.lineWidth = 0.5;
                         pX.stroke();
                     }

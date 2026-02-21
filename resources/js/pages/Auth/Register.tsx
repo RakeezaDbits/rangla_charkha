@@ -37,7 +37,7 @@ export default function Register() {
                                     autoComplete="name"
                                     required
                                     onChange={(e) => setData('name', e.target.value)}
-                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none transition"
+                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none transition"
                                 />
                                 {errors.name && <p className="mt-2 text-sm text-red-400">{errors.name}</p>}
                             </div>
@@ -53,7 +53,7 @@ export default function Register() {
                                     autoComplete="username"
                                     required
                                     onChange={(e) => setData('email', e.target.value)}
-                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none transition"
+                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none transition"
                                 />
                                 {errors.email && <p className="mt-2 text-sm text-red-400">{errors.email}</p>}
                             </div>
@@ -69,7 +69,7 @@ export default function Register() {
                                     autoComplete="new-password"
                                     required
                                     onChange={(e) => setData('password', e.target.value)}
-                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none transition"
+                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none transition"
                                 />
                                 {errors.password && <p className="mt-2 text-sm text-red-400">{errors.password}</p>}
                             </div>
@@ -85,7 +85,7 @@ export default function Register() {
                                     autoComplete="new-password"
                                     required
                                     onChange={(e) => setData('password_confirmation', e.target.value)}
-                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none transition"
+                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none transition"
                                 />
                                 {errors.password_confirmation && (
                                     <p className="mt-2 text-sm text-red-400">{errors.password_confirmation}</p>
@@ -94,14 +94,14 @@ export default function Register() {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="w-full bg-[#c8a97e] text-[#0a0a0a] font-semibold py-3 rounded-xl hover:bg-[#e8c99e] disabled:opacity-50 transition"
+                                className="w-full bg-[#DC5960] text-[#0a0a0a] font-semibold py-3 rounded-xl hover:bg-[#e87a80] disabled:opacity-50 transition"
                             >
                                 {processing ? 'Creating account…' : 'Register'}
                             </button>
                         </form>
                         <p className="mt-6 text-center text-sm text-white/50">
                             Already have an account?{' '}
-                            <Link href="/login" className="text-[#c8a97e] font-medium hover:text-[#e8c99e] transition">
+                            <Link href="/login" className="text-[#DC5960] font-medium hover:text-[#e87a80] transition">
                                 Log in
                             </Link>
                         </p>

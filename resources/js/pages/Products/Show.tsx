@@ -21,7 +21,7 @@ export default function ProductShow({ product, related }: { product: { id: numbe
                     </div>
                     <div className="animate-fade-in-up animate-stagger-1">
                         <h1 className="font-['Cormorant_Garamond'] text-4xl font-light mb-4">{product.name}</h1>
-                        <p className="text-[#c8a97e] text-2xl font-semibold mb-6">
+                        <p className="text-[#DC5960] text-2xl font-semibold mb-6">
                             Rs {product.effective_price.toLocaleString()}
                             {product.sale_price && <span className="text-white/50 line-through text-lg ml-2">Rs {product.price}</span>}
                         </p>
@@ -45,7 +45,7 @@ export default function ProductShow({ product, related }: { product: { id: numbe
                                     onFinish: () => setAdding(false),
                                 });
                             }}
-                            className="btn-glow bg-[#c8a97e] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e8c99e] transition disabled:opacity-50"
+                            className="btn-glow bg-[#DC5960] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e87a80] transition disabled:opacity-50"
                         >
                             {adding ? 'Adding...' : 'Add to Cart'}
                         </button>

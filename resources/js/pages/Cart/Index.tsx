@@ -22,8 +22,8 @@ export default function CartIndex({ items, total }: { items: { id: string; produ
                             <div key={item.id} className="flex gap-6 p-4 rounded-lg bg-white/5 border border-white/10">
                                 <img src={item.product.image || ''} alt="" className="w-24 h-32 object-cover rounded" />
                                 <div className="flex-1">
-                                    <Link href={`/products/${item.product.slug}`} className="font-medium hover:text-[#c8a97e]">{item.product.name}</Link>
-                                    <p className="text-[#c8a97e] mt-1">Rs {item.subtotal.toLocaleString()}</p>
+                                    <Link href={`/products/${item.product.slug}`} className="font-medium hover:text-[#DC5960]">{item.product.name}</Link>
+                                    <p className="text-[#DC5960] mt-1">Rs {item.subtotal.toLocaleString()}</p>
                                     <div className="flex items-center gap-4 mt-2">
                                         <div className="flex border border-white/20 rounded">
                                             <button onClick={() => updateQty(item.id, Math.max(0, item.quantity - 1))} type="button" className="px-3 py-1" disabled={!!updating}>−</button>
@@ -36,7 +36,7 @@ export default function CartIndex({ items, total }: { items: { id: string; produ
                             </div>
                         ))}
                         <div className="text-right text-xl pt-6">Total: Rs {total.toLocaleString()}</div>
-                        <Link href="/checkout" className="inline-block bg-[#c8a97e] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e8c99e]">Proceed to Checkout</Link>
+                        <Link href="/checkout" className="inline-block bg-[#DC5960] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#e87a80]">Proceed to Checkout</Link>
                     </div>
                 )}
             </div>

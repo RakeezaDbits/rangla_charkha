@@ -29,7 +29,7 @@ export default function Login({ status, canResetPassword }: Props) {
                         <h1 className="font-serif text-2xl font-light text-[#f5f0eb] mb-2">Welcome back</h1>
                         <p className="text-white/50 text-sm mb-6">Sign in to your account.</p>
                         {status && (
-                            <div className="mb-4 rounded-lg bg-[rgba(200,169,126,0.15)] border border-[rgba(200,169,126,0.3)] px-4 py-3 text-sm text-[#c8a97e]">
+                            <div className="mb-4 rounded-lg bg-[rgba(220,89,96,0.15)] border border-[rgba(220,89,96,0.3)] px-4 py-3 text-sm text-[#DC5960]">
                                 {status}
                             </div>
                         )}
@@ -43,7 +43,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     value={data.email}
                                     autoComplete="username"
                                     onChange={(e) => setData('email', e.target.value)}
-                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none transition"
+                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none transition"
                                 />
                                 {errors.email && <p className="mt-2 text-sm text-red-400">{errors.email}</p>}
                             </div>
@@ -56,7 +56,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     value={data.password}
                                     autoComplete="current-password"
                                     onChange={(e) => setData('password', e.target.value)}
-                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none transition"
+                                    className="w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 text-[#f5f0eb] placeholder-white/30 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none transition"
                                 />
                                 {errors.password && <p className="mt-2 text-sm text-red-400">{errors.password}</p>}
                             </div>
@@ -66,27 +66,27 @@ export default function Login({ status, canResetPassword }: Props) {
                                     name="remember"
                                     checked={data.remember}
                                     onChange={(e) => setData('remember', e.target.checked)}
-                                    className="rounded border-white/30 bg-white/5 text-[#c8a97e] focus:ring-[#c8a97e]"
+                                    className="rounded border-white/30 bg-white/5 text-[#DC5960] focus:ring-[#DC5960]"
                                 />
                                 <span className="text-sm text-white/60">Remember me</span>
                             </label>
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                                 {canResetPassword && (
-                                    <Link href="/forgot-password" className="text-sm text-white/50 hover:text-[#c8a97e] transition">
+                                    <Link href="/forgot-password" className="text-sm text-white/50 hover:text-[#DC5960] transition">
                                         Forgot your password?
                                     </Link>
                                 )}
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="w-full sm:w-auto bg-[#c8a97e] text-[#0a0a0a] font-semibold px-8 py-3 rounded-xl hover:bg-[#e8c99e] disabled:opacity-50 transition"
+                                    className="w-full sm:w-auto bg-[#DC5960] text-[#0a0a0a] font-semibold px-8 py-3 rounded-xl hover:bg-[#e87a80] disabled:opacity-50 transition"
                                 >
                                     {processing ? 'Signing in…' : 'Log in'}
                                 </button>
                             </div>
                         </form>
                         <p className="mt-6 text-center text-sm text-white/50">
-                            Don&apos;t have an account? <Link href="/register" className="text-[#c8a97e] font-medium hover:text-[#e8c99e] transition">Sign up</Link>
+                            Don&apos;t have an account? <Link href="/register" className="text-[#DC5960] font-medium hover:text-[#e87a80] transition">Sign up</Link>
                         </p>
                     </div>
                 </div>

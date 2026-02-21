@@ -46,7 +46,7 @@ export function usePremiumEffects(deps: unknown[] = []) {
             const inner = card.querySelector('.premium-product-card-inner, .premium-cat-card-inner');
             if (inner instanceof HTMLElement) {
                 inner.style.transform = `perspective(900px) rotateY(${nx * -12}deg) rotateX(${ny * 8}deg) translateZ(35px) translateY(-10px)`;
-                inner.style.boxShadow = `${nx * -22}px ${ny * -22}px 70px rgba(0,0,0,.7),0 0 40px rgba(200,169,126,.14)`;
+                inner.style.boxShadow = `${nx * -22}px ${ny * -22}px 70px rgba(0,0,0,.7),0 0 40px rgba(220,89,96,.14)`;
             }
         };
         const handleLeave = (card: Element) => {

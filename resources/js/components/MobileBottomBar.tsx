@@ -78,7 +78,7 @@ export default function MobileBottomBar({ cartCount = 0, auth }: MobileBottomBar
                         key={item.label + item.href}
                         href={href}
                         className={`flex flex-col items-center justify-center gap-1 min-w-[64px] py-2 rounded-xl transition-colors ${
-                            active ? 'text-[#d4a84b]' : 'text-white/50 hover:text-white/80'
+                            active ? 'text-[#DC5960]' : 'text-white/50 hover:text-white/80'
                         }`}
                         aria-label={item.label}
                         aria-current={active ? 'page' : undefined}
@@ -86,7 +86,7 @@ export default function MobileBottomBar({ cartCount = 0, auth }: MobileBottomBar
                         <span className="relative">
                             <item.icon active={active} />
                             {badge > 0 && (
-                                <span className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#d4a84b] text-[#0a0a0a] text-[10px] font-bold flex items-center justify-center">
+                                <span className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#DC5960] text-[#0a0a0a] text-[10px] font-bold flex items-center justify-center">
                                     {badge > 9 ? '9+' : badge}
                                 </span>
                             )}

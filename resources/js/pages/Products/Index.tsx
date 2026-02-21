@@ -45,7 +45,7 @@ export default function ProductsIndex({ products }: { products: { data: Product[
                         <button
                             type="button"
                             onClick={() => setView3D(true)}
-                            className="btn-glow px-5 py-2.5 rounded-full bg-[#c8a97e] text-[#0a0a0a] text-sm font-semibold hover:bg-[#e8c99e] transition shrink-0"
+                            className="btn-glow px-5 py-2.5 rounded-full bg-[#DC5960] text-[#0a0a0a] text-sm font-semibold hover:bg-[#e87a80] transition shrink-0"
                         >
                             3D View
                         </button>

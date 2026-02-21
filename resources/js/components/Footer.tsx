@@ -56,7 +56,7 @@ export default function Footer() {
                                 </div>
                             ) : (
                                 <div>
-                                    <h3 className="text-[#c8a97e] font-semibold text-xs uppercase tracking-widest mb-4">
+                                    <h3 className="text-[#DC5960] font-semibold text-xs uppercase tracking-widest mb-4">
                                         {col.title}
                                     </h3>
                                     <ul className="space-y-2.5">
@@ -65,7 +65,7 @@ export default function Footer() {
                                                 <li key={link.label}>
                                                     <a
                                                         href={link.href}
-                                                        className="text-white/50 text-sm hover:text-[#c8a97e] transition-colors"
+                                                        className="text-white/50 text-sm hover:text-[#DC5960] transition-colors"
                                                         aria-label={link.label}
                                                     >
                                                         {link.label}
@@ -75,7 +75,7 @@ export default function Footer() {
                                                 <li key={link.label}>
                                                     <Link
                                                         href={link.href}
-                                                        className="text-white/50 text-sm hover:text-[#c8a97e] transition-colors"
+                                                        className="text-white/50 text-sm hover:text-[#DC5960] transition-colors"
                                                     >
                                                         {link.label}
                                                     </Link>
@@ -96,7 +96,7 @@ export default function Footer() {
                     <div className="flex items-center gap-6">
                         <a
                             href="#"
-                            className="text-white/40 hover:text-[#c8a97e] transition p-1 rounded"
+                            className="text-white/40 hover:text-[#DC5960] transition p-1 rounded"
                             aria-label="Instagram"
                         >
                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -105,7 +105,7 @@ export default function Footer() {
                         </a>
                         <a
                             href="#"
-                            className="text-white/40 hover:text-[#c8a97e] transition p-1 rounded"
+                            className="text-white/40 hover:text-[#DC5960] transition p-1 rounded"
                             aria-label="Facebook"
                         >
                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

@@ -17,8 +17,22 @@ createInertiaApp({
                 <App {...props} />
             </ToastProvider>
         );
+
+        const hidePreloader = () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) preloader.classList.add('loaded');
+        };
+        const start = Date.now();
+        const minDelay = 500;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                const elapsed = Date.now() - start;
+                const remaining = Math.max(0, minDelay - elapsed);
+                setTimeout(hidePreloader, remaining);
+            });
+        });
     },
     progress: {
-        color: '#4B5563',
+        color: '#DC5960',
     },
 });

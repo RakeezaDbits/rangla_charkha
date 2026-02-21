@@ -42,15 +42,15 @@ function CheckoutFormSimple({
             <div>
                 <h2 className="text-lg font-medium mb-4">Shipping Details</h2>
                 <div className="space-y-4">
-                    <input type="text" placeholder="Name" value={formData.name} onChange={(e) => setFormData((d) => ({ ...d, name: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <input type="text" placeholder="Name" value={formData.name} onChange={(e) => setFormData((d) => ({ ...d, name: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.name && <p className="text-red-400 text-sm">{errors.name}</p>}
-                    <input type="email" placeholder="Email" value={formData.email} onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <input type="email" placeholder="Email" value={formData.email} onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.email && <p className="text-red-400 text-sm">{errors.email}</p>}
-                    <input type="tel" placeholder="Phone" value={formData.phone} onChange={(e) => setFormData((d) => ({ ...d, phone: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <input type="tel" placeholder="Phone" value={formData.phone} onChange={(e) => setFormData((d) => ({ ...d, phone: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.phone && <p className="text-red-400 text-sm">{errors.phone}</p>}
-                    <textarea placeholder="Address" value={formData.address} onChange={(e) => setFormData((d) => ({ ...d, address: e.target.value }))} rows={3} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <textarea placeholder="Address" value={formData.address} onChange={(e) => setFormData((d) => ({ ...d, address: e.target.value }))} rows={3} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.address && <p className="text-red-400 text-sm">{errors.address}</p>}
-                    <input type="text" placeholder="City" value={formData.city} onChange={(e) => setFormData((d) => ({ ...d, city: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" />
+                    <input type="text" placeholder="City" value={formData.city} onChange={(e) => setFormData((d) => ({ ...d, city: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" />
                 </div>
                 <h2 className="text-lg font-medium mt-8 mb-4">Payment</h2>
                 <PaymentSection stripeKey={stripeKey} clientSecret={clientSecret} isSimple />
@@ -66,7 +66,7 @@ function CheckoutFormSimple({
                     ))}
                     <div className="flex justify-between py-2 text-sm border-t border-white/10 mt-2"><span>Shipping</span><span>Rs 200</span></div>
                     <div className="flex justify-between py-2 font-semibold text-lg mt-2"><span>Total</span><span>Rs {grandTotal.toLocaleString()}</span></div>
-                    <button type="button" disabled className="w-full mt-6 bg-[#c8a97e] text-black py-3 rounded-full font-semibold opacity-50 cursor-not-allowed">{canSubmit ? 'Place Order' : 'Loading...'}</button>
+                    <button type="button" disabled className="w-full mt-6 bg-[#DC5960] text-black py-3 rounded-full font-semibold opacity-50 cursor-not-allowed">{canSubmit ? 'Place Order' : 'Loading...'}</button>
                 </div>
             </div>
         </form>
@@ -129,15 +129,15 @@ function CheckoutFormInner({
             <div>
                 <h2 className="text-lg font-medium mb-4">Shipping Details</h2>
                 <div className="space-y-4">
-                    <input type="text" placeholder="Name" value={formData.name} onChange={(e) => setFormData((d) => ({ ...d, name: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <input type="text" placeholder="Name" value={formData.name} onChange={(e) => setFormData((d) => ({ ...d, name: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.name && <p className="text-red-400 text-sm">{errors.name}</p>}
-                    <input type="email" placeholder="Email" value={formData.email} onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <input type="email" placeholder="Email" value={formData.email} onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.email && <p className="text-red-400 text-sm">{errors.email}</p>}
-                    <input type="tel" placeholder="Phone" value={formData.phone} onChange={(e) => setFormData((d) => ({ ...d, phone: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <input type="tel" placeholder="Phone" value={formData.phone} onChange={(e) => setFormData((d) => ({ ...d, phone: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.phone && <p className="text-red-400 text-sm">{errors.phone}</p>}
-                    <textarea placeholder="Address" value={formData.address} onChange={(e) => setFormData((d) => ({ ...d, address: e.target.value }))} rows={3} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" required />
+                    <textarea placeholder="Address" value={formData.address} onChange={(e) => setFormData((d) => ({ ...d, address: e.target.value }))} rows={3} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" required />
                     {errors.address && <p className="text-red-400 text-sm">{errors.address}</p>}
-                    <input type="text" placeholder="City" value={formData.city} onChange={(e) => setFormData((d) => ({ ...d, city: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#c8a97e] focus:ring-1 focus:ring-[#c8a97e] focus:outline-none" />
+                    <input type="text" placeholder="City" value={formData.city} onChange={(e) => setFormData((d) => ({ ...d, city: e.target.value }))} className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:border-[#DC5960] focus:ring-1 focus:ring-[#DC5960] focus:outline-none" />
                 </div>
                 <h2 className="text-lg font-medium mt-8 mb-4">Payment</h2>
                 <PaymentSection stripeKey={stripeKey} clientSecret={clientSecret} isSimple={false} />
@@ -159,7 +159,7 @@ function CheckoutFormInner({
                         <span>Total</span>
                         <span>Rs {grandTotal.toLocaleString()}</span>
                     </div>
-                    <button type="submit" disabled={processing} className="w-full mt-6 bg-[#c8a97e] text-black py-3 rounded-full font-semibold hover:bg-[#e8c99e] transition disabled:opacity-50">
+                    <button type="submit" disabled={processing} className="w-full mt-6 bg-[#DC5960] text-black py-3 rounded-full font-semibold hover:bg-[#e87a80] transition disabled:opacity-50">
                         {processing ? 'Processing...' : 'Place Order'}
                     </button>
                 </div>

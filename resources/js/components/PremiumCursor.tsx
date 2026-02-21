@@ -61,7 +61,7 @@ export default function PremiumCursor() {
         <div
             ref={ringRef}
             id="premium-cursor-ring"
-            className="fixed top-0 left-0 w-10 h-10 rounded-full pointer-events-none z-[9998] border border-[rgba(200,169,126,0.5)] hidden md:block"
+            className="fixed top-0 left-0 w-10 h-10 rounded-full pointer-events-none z-[9998] border border-[rgba(220,89,96,0.5)] hidden md:block"
             style={{ transform: 'translate(-50%, -50%)' }}
             aria-hidden
         />

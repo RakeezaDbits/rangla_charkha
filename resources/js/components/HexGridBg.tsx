@@ -11,7 +11,7 @@ export default function HexGridBg() {
                     <polygon
                         points="30,2 58,17 58,37 30,50 2,37 2,17"
                         fill="none"
-                        stroke="rgba(200,169,126,0.8)"
+                        stroke="rgba(220,89,96,0.8)"
                         strokeWidth="0.5"
                     />
                 </pattern>

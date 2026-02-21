@@ -20,7 +20,7 @@ function FloatingRing({ position, scale = 1 }: { position: [number, number, numb
         <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.6}>
             <mesh position={position} rotation={[Math.PI / 2, 0, 0]} scale={scale}>
                 <torusGeometry args={[1.2, 0.05, 16, 32]} />
-                <meshStandardMaterial color="#c8a97e" metalness={0.6} roughness={0.3} emissive="#c8a97e" emissiveIntensity={0.25} />
+                <meshStandardMaterial color="#DC5960" metalness={0.6} roughness={0.3} emissive="#DC5960" emissiveIntensity={0.25} />
             </mesh>
         </Float>
     );
@@ -32,7 +32,7 @@ function SpinningCylinder({ position }: { position: [number, number, number] }) 
         <Float speed={1.2} rotationIntensity={0.2} floatIntensity={0.4}>
             <mesh ref={mesh} position={position}>
                 <cylinderGeometry args={[0.3, 0.35, 1.2, 32]} />
-                <meshStandardMaterial color="#c8a97e" metalness={0.5} roughness={0.4} emissive="#8b7355" emissiveIntensity={0.15} />
+                <meshStandardMaterial color="#DC5960" metalness={0.5} roughness={0.4} emissive="#8b7355" emissiveIntensity={0.15} />
             </mesh>
         </Float>
     );
@@ -43,9 +43,9 @@ function Scene() {
         <>
             <ambientLight intensity={0.5} />
             <directionalLight position={[10, 10, 5]} intensity={0.9} />
-            <pointLight position={[-10, -10, -5]} color="#c8a97e" intensity={0.4} />
-            <pointLight position={[5, 5, 2]} color="#c8a97e" intensity={0.2} />
-            <FloatingShape position={[-4, 1.5, -4]} color="#c8a97e" args={[0.9, 0.9, 0.9]} />
+            <pointLight position={[-10, -10, -5]} color="#DC5960" intensity={0.4} />
+            <pointLight position={[5, 5, 2]} color="#DC5960" intensity={0.2} />
+            <FloatingShape position={[-4, 1.5, -4]} color="#DC5960" args={[0.9, 0.9, 0.9]} />
             <FloatingShape position={[4, -0.8, -5]} color="#2a2a2a" args={[0.7, 0.7, 0.7]} />
             <FloatingShape position={[-2, 2.5, -6]} color="#1a1a1a" args={[0.5, 0.5, 0.5]} />
             <FloatingShape position={[3, 1.2, -4]} color="#3d3d3d" args={[0.5, 0.5, 0.5]} />

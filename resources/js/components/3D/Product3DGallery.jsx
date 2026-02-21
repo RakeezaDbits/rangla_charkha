@@ -68,7 +68,7 @@ export default function Product3DGallery({ products = [], onToggleView, classNam
             >
               <sphereGeometry args={[0.05 + Math.random() * 0.1, 4]} />
               <meshStandardMaterial
-                color={Math.random() > 0.7 ? "#c8a97e" : "#ffffff"}
+                color={Math.random() > 0.7 ? "#DC5960" : "#ffffff"}
                 emissive={Math.random() > 0.7 ? "#332211" : "#111111"}
               />
             </mesh>
@@ -115,7 +115,7 @@ export default function Product3DGallery({ products = [], onToggleView, classNam
         {productList.map((_, i) => (
           <button
             key={i}
-            className="w-2 h-2 rounded-full bg-white/30 hover:bg-[#c8a97e] transition-all duration-300"
+            className="w-2 h-2 rounded-full bg-white/30 hover:bg-[#DC5960] transition-all duration-300"
             onClick={() => {
               // Optional: scroll to specific product
             }}
@@ -127,14 +127,14 @@ export default function Product3DGallery({ products = [], onToggleView, classNam
       {onToggleView ? (
         <button
           onClick={onToggleView}
-          className="absolute top-6 left-6 px-4 py-2 bg-black/50 backdrop-blur rounded-full text-white text-sm hover:bg-[#c8a97e]/80 transition-all duration-300 z-10 border border-white/10"
+          className="absolute top-6 left-6 px-4 py-2 bg-black/50 backdrop-blur rounded-full text-white text-sm hover:bg-[#DC5960]/80 transition-all duration-300 z-10 border border-white/10"
         >
           ← Back to Grid View
         </button>
       ) : (
         <Link
           href="/products"
-          className="absolute top-6 left-6 px-4 py-2 bg-black/50 backdrop-blur rounded-full text-white text-sm hover:bg-[#c8a97e]/80 transition-all duration-300 z-10 border border-white/10"
+          className="absolute top-6 left-6 px-4 py-2 bg-black/50 backdrop-blur rounded-full text-white text-sm hover:bg-[#DC5960]/80 transition-all duration-300 z-10 border border-white/10"
         >
           ← Back to Products
         </Link>
