@@ -1,0 +1,25 @@
+========================================
+GIT PUSH - Authentication Fix
+========================================
+
+QUICK FIX - Credentials save karein (ek baar):
+----------------------------------------------
+Run this (YOUR_TOKEN replace karein apne naye PAT se):
+
+  echo "https://RakeezaDbits:YOUR_TOKEN@github.com" >> ~/.git-credentials
+  chmod 600 ~/.git-credentials
+
+Phir:
+  cd ~/myprojects/laravel_projects/rangla_charkha
+  git push -u origin main
+
+========================================
+PAT kaise banayein (RakeezaDbits account):
+1. GitHub.com → Settings → Developer settings → Personal access tokens
+2. Generate new token (classic) → repo scope
+3. Token copy karein
+========================================
+
+ECONNREFUSED: Cursor ke andar run kiya toh aata hai.
+WSL/Ubuntu terminal se directly run karein.
+========================================
