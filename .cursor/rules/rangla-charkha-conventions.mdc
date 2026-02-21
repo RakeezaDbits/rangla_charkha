@@ -1,0 +1,25 @@
+---
+description: Rangla Charkha project conventions
+alwaysApply: true
+---
+
+# Rangla Charkha Project Rules
+
+## 1. No Comments in Code
+
+- Code mein **koi comment mat likho** — na inline, na block, na PHPDoc
+- Code self-explanatory aur clean likhna hai taake comments ki zaroorat na ho
+- Variable aur function names descriptive hon
+
+## 2. Website Text — English Only
+
+- Website par dikhne wala **sara text English** mein hona chahiye
+- Labels, buttons, messages, errors, validation text — sab English
+- User-facing content (Blade, Inertia, JSON responses) — English
+
+## 3. Clean Code & Git Workflow
+
+- Code clean, readable, aur Laravel conventions ke mutabiq
+- **Har task complete karne ke baad git commit** zaroor banao
+- Commit messages clear aur descriptive hon (e.g. "Add user registration form", "Fix login validation")
+- Har cheez organize rakho — files, routes, components sahi jagah hon
