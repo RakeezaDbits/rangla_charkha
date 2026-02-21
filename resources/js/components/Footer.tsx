@@ -48,7 +48,7 @@ export default function Footer() {
                             {col.isBrand ? (
                                 <div className="sm:col-span-2 lg:col-span-1">
                                     <Link href="/" className="inline-block mb-4">
-                                        <img src="/images/logo.png" alt="Rangla Charkha" className="h-9 md:h-10 w-auto opacity-90" />
+                                        <img src="/images/logo.png" alt="Rangla Charkha" className="h-14 md:h-16 w-auto opacity-90" />
                                     </Link>
                                     <p className="text-white/45 text-sm leading-relaxed max-w-[200px]">
                                         Traditional elegance redefined. Handcrafted women&apos;s fashion.

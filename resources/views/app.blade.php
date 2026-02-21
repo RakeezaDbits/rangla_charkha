@@ -5,8 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
-        <style>html{scroll-behavior:smooth}</style>
+        <title inertia>{{ config('app.name', 'Rangla Charkha') }}</title>
+        <link rel="icon" type="image/png" href="/images/logo.png">
+        <style>html{scroll-behavior:smooth;overflow-x:hidden}body{overflow-x:hidden}</style>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">

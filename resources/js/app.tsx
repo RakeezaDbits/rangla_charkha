@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { ToastProvider } from '@/components/Toast';
 import '../css/app.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Rangla Charkha';
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

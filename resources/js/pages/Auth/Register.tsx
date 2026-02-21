@@ -19,7 +19,7 @@ export default function Register() {
             <div className="min-h-screen bg-[#0d0d0d] text-[#f5f0eb] flex flex-col items-center justify-center px-6 py-12">
                 <div className="w-full max-w-md">
                     <Link href="/" className="flex justify-center mb-10">
-                        <img src="/images/logo.png" alt="Rangla Charkha" className="h-12 w-auto" />
+                        <img src="/images/logo.png" alt="Rangla Charkha" className="h-24 w-auto" />
                     </Link>
                     <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 shadow-xl backdrop-blur-sm">
                         <h1 className="font-serif text-2xl font-light text-[#f5f0eb] mb-2">Create account</h1>

@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren, useEffect, useRef, useState } from 'react';
 import { getGuestWishlist } from '@/lib/wishlistStorage';
 import Footer from '@/components/Footer';
+import MobileBottomBar from '@/components/MobileBottomBar';
 import PremiumCursor from '@/components/PremiumCursor';
 import ParticleRaysBg from '@/components/ParticleRaysBg';
 import HexGridBg from '@/components/HexGridBg';
@@ -25,7 +26,6 @@ export default function AppLayout({ children }: PropsWithChildren) {
         return () => window.removeEventListener('wishlist-updated', update);
     }, []);
     const url = (usePage().url as string) || '';
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const navContainerRef = useRef<HTMLDivElement>(null);
     const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
     const [pillStyle, setPillStyle] = useState<{ left: number; width: number } | null>(null);
@@ -81,21 +81,6 @@ export default function AppLayout({ children }: PropsWithChildren) {
         </>
     );
 
-    const mobileNavLinks = (
-        <>
-            {NAV_ITEMS.map((item) => (
-                <Link
-                    key={item.href}
-                    href={item.href}
-                    className={navLinkClass(item)}
-                    onClick={() => setMobileMenuOpen(false)}
-                >
-                    {item.label}
-                </Link>
-            ))}
-        </>
-    );
-
     return (
         <div className="min-h-screen bg-[#0d0d0d] text-[#f5f0eb] flex flex-col relative premium-noise">
             <PremiumCursor />
@@ -103,7 +88,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
             <HexGridBg />
             <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-6 py-2 md:py-2.5 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/[0.06]">
                 <Link href="/" className="flex items-center shrink-0">
-                    <img src="/images/logo.png" alt="Rangla Charkha" className="h-8 md:h-10 w-auto" />
+                    <img src="/images/logo.png" alt="Rangla Charkha" className="h-16 md:h-20 w-auto" />
                 </Link>
 
                 <div ref={navContainerRef} className="hidden lg:flex relative items-center gap-0.5 bg-white/5 rounded-full px-1.5 py-0.5 border border-white/10">
@@ -142,44 +127,14 @@ export default function AppLayout({ children }: PropsWithChildren) {
                             </span>
                         )}
                     </Link>
-
-                    <button
-                        type="button"
-                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMobileMenuOpen((v) => !v); }}
-                        className="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition ml-1 cursor-pointer touch-manipulation"
-                        aria-label="Menu"
-                        aria-expanded={mobileMenuOpen}
-                    >
-                        {mobileMenuOpen ? (
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                        ) : (
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                        )}
-                    </button>
                 </div>
             </nav>
 
-            {mobileMenuOpen && (
-                <div className="fixed inset-0 z-[100] top-0 left-0 right-0 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
-                    <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} aria-hidden />
-                    <div className="relative pt-14 px-4 pb-6 bg-[#141414] border-b border-white/10 flex flex-col gap-1">
-                        <button type="button" onClick={() => setMobileMenuOpen(false)} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 text-white/80" aria-label="Close menu">
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                        </button>
-                        {mobileNavLinks}
-                        {auth?.user ? (
-                            <Link href="/dashboard" className="px-5 py-3.5 text-base text-[#c8a97e] hover:bg-white/5 rounded-lg min-h-[44px] flex items-center" onClick={() => setMobileMenuOpen(false)}>Account</Link>
-                        ) : (
-                            <Link href="/login" className="px-5 py-3.5 text-base text-[#c8a97e] hover:bg-white/5 rounded-lg min-h-[44px] flex items-center" onClick={() => setMobileMenuOpen(false)}>Login / Sign up</Link>
-                        )}
-                    </div>
-                </div>
-            )}
-
-            <main className="pt-14 md:pt-16 flex-1">
+            <main className="pt-14 md:pt-16 pb-20 lg:pb-0 flex-1">
                 <div className="page-entrance">{children}</div>
             </main>
             <Footer />
+            <MobileBottomBar cartCount={cartCount ?? 0} auth={auth} />
         </div>
     );
 }

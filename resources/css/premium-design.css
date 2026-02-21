@@ -1,7 +1,15 @@
-/* Premium Design - from HTML */
+/* Premium Design - Rangla Charkha (logo color scheme) */
 :root {
-  --gold: #c8a97e;
+  --gold: #d4a84b;
   --gold-light: #e8c99e;
+  --gold-deep: #b8860b;
+  --coral: #e87d6d;
+  --coral-light: #f08080;
+  --vermillion: #dc3545;
+  --teal: #40e0d0;
+  --teal-dark: #00ced1;
+  --peach: #ffe4c4;
+  --peach-light: #fff5ee;
   --bg: #0a0a0a;
   --bg2: #111111;
   --bg3: #141414;
@@ -84,7 +92,7 @@
   right: 0;
   height: 1px;
   z-index: 5;
-  background: linear-gradient(90deg, transparent, rgba(200, 169, 126, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 75, 0.6), transparent);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -95,7 +103,7 @@
   inset: 0;
   z-index: 4;
   border-radius: 16px;
-  background: radial-gradient(circle at 50% 0%, rgba(200, 169, 126, 0.06), transparent 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(212, 168, 75, 0.06), transparent 70%);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -165,7 +173,7 @@
   right: 0;
   height: 1px;
   z-index: 5;
-  background: linear-gradient(90deg, transparent, rgba(200, 169, 126, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 75, 0.7), transparent);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -197,7 +205,7 @@
   letter-spacing: 0.08em;
   padding: 3px 10px;
   border-radius: 50px;
-  box-shadow: 0 4px 12px rgba(200, 169, 126, 0.3);
+  box-shadow: 0 4px 12px rgba(212, 168, 75, 0.3);
 }
 .premium-product-name {
   font-size: 14px;
@@ -223,8 +231,8 @@
 .premium-product-action {
   margin-top: 12px;
   width: 100%;
-  background: rgba(200, 169, 126, 0.1);
-  border: 1px solid rgba(200, 169, 126, 0.2);
+  background: rgba(212, 168, 75, 0.1);
+  border: 1px solid rgba(212, 168, 75, 0.2);
   border-radius: 10px;
   padding: 10px;
   color: var(--gold);
@@ -241,7 +249,7 @@
 .premium-product-action:hover {
   background: var(--gold);
   color: #0a0a0a;
-  box-shadow: 0 6px 20px rgba(200, 169, 126, 0.3);
+  box-shadow: 0 6px 20px rgba(212, 168, 75, 0.3);
 }
 
 /* Stats */
@@ -268,9 +276,9 @@
   opacity: 0.3;
 }
 .premium-stat-item:hover {
-  border-color: rgba(200, 169, 126, 0.15);
+  border-color: rgba(212, 168, 75, 0.15);
   transform: translateY(-6px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(200, 169, 126, 0.06);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 168, 75, 0.06);
 }
 .premium-stat-num {
   font-family: 'Playfair Display', 'Cormorant Garamond', serif;
@@ -299,7 +307,7 @@
   width: 400px;
   height: 400px;
   border-radius: 50%;
-  border: 1px solid rgba(200, 169, 126, 0.06);
+  border: 1px solid rgba(212, 168, 75, 0.06);
   animation: premiumOrbSpin 25s linear infinite;
   pointer-events: none;
 }
@@ -308,7 +316,7 @@
   position: absolute;
   inset: 25px;
   border-radius: 50%;
-  border: 1px solid rgba(200, 169, 126, 0.04);
+  border: 1px solid rgba(212, 168, 75, 0.04);
   animation: premiumOrbSpin 18s linear infinite reverse;
 }
 .premium-story-orb::after {
@@ -316,7 +324,7 @@
   position: absolute;
   inset: 60px;
   border-radius: 50%;
-  border: 1px solid rgba(200, 169, 126, 0.03);
+  border: 1px solid rgba(212, 168, 75, 0.03);
 }
 @keyframes premiumOrbSpin {
   from { transform: translateY(-50%) rotate(0deg); }
@@ -343,13 +351,13 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(200, 169, 126, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 75, 0.5), transparent);
   opacity: 0;
   transition: opacity 0.4s;
 }
 .premium-contact-item:hover::before { opacity: 1; }
 .premium-contact-item:hover {
-  border-color: rgba(200, 169, 126, 0.12);
+  border-color: rgba(212, 168, 75, 0.12);
   transform: translateY(-6px);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
@@ -357,8 +365,8 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: rgba(200, 169, 126, 0.12);
-  border: 1px solid rgba(200, 169, 126, 0.2);
+  background: rgba(212, 168, 75, 0.12);
+  border: 1px solid rgba(212, 168, 75, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -366,9 +374,9 @@
   transition: all 0.3s;
 }
 .premium-contact-item:hover .premium-contact-icon {
-  background: rgba(200, 169, 126, 0.25);
+  background: rgba(212, 168, 75, 0.25);
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 10px 30px rgba(200, 169, 126, 0.2);
+  box-shadow: 0 10px 30px rgba(212, 168, 75, 0.2);
 }
 
 /* Track form - premium 3D card */
@@ -390,7 +398,7 @@
   right: 0;
   height: 1px;
   z-index: 5;
-  background: linear-gradient(90deg, transparent, rgba(200, 169, 126, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 75, 0.6), transparent);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -408,9 +416,9 @@
   transition: all 0.3s;
 }
 .premium-track-input:focus {
-  border-color: rgba(200, 169, 126, 0.5);
-  background: rgba(200, 169, 126, 0.04);
-  box-shadow: 0 0 20px rgba(200, 169, 126, 0.08);
+  border-color: rgba(212, 168, 75, 0.5);
+  background: rgba(212, 168, 75, 0.04);
+  box-shadow: 0 0 20px rgba(212, 168, 75, 0.08);
 }
 .premium-track-input::placeholder { color: rgba(255, 255, 255, 0.3); }
 .premium-track-btn {
@@ -430,7 +438,7 @@
 .premium-track-btn:hover {
   background: var(--gold-light);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(200, 169, 126, 0.3);
+  box-shadow: 0 8px 24px rgba(212, 168, 75, 0.3);
 }
 .premium-order-card {
   border-radius: 16px;
@@ -440,8 +448,8 @@
   transition: all 0.4s;
 }
 .premium-order-card:hover {
-  border-color: rgba(200, 169, 126, 0.15);
-  box-shadow: 0 0 30px rgba(200, 169, 126, 0.06);
+  border-color: rgba(212, 168, 75, 0.15);
+  box-shadow: 0 0 30px rgba(212, 168, 75, 0.06);
 }
 
 /* View all link */

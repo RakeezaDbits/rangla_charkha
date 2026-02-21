@@ -21,10 +21,5 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Vite::prefetch(concurrency: 3);
-
-        // Hostinger: manifest at public_html root (not in build/ subfolder)
-        if (config('app.env') === 'production') {
-            Vite::useBuildDirectory('');
-        }
     }
 }

@@ -2,6 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Suspense, useState, useEffect, useRef, useCallback } from 'react';
 import Hero3DScene from '@/components/Hero3DScene';
 import Footer from '@/components/Footer';
+import MobileBottomBar from '@/components/MobileBottomBar';
 import PremiumCursor from '@/components/PremiumCursor';
 import ParticleRaysBg from '@/components/ParticleRaysBg';
 import HexGridBg from '@/components/HexGridBg';
@@ -94,7 +95,6 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
     const totalSlides = displaySlides.length;
     const [current, setCurrent] = useState(0);
     const [liked, setLiked] = useState(false);
-    const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const autoTimerRef = useRef<ReturnType<typeof setTimeout>>();
     const progressIntervalRef = useRef<ReturnType<typeof setInterval>>();
     const progressStartRef = useRef<number>(0);
@@ -166,7 +166,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
     return (
         <>
             <Head title="Rangla Charkha - Women's Fashion" />
-            <div className="min-h-screen bg-[#0d0d0d] text-[#f5f0eb] overflow-y-visible relative premium-noise">
+            <div className="min-h-screen bg-[#0d0d0d] text-[#f5f0eb] overflow-y-visible relative premium-noise pb-20 md:pb-0">
                 <PremiumCursor />
                 <ParticleRaysBg />
                 <HexGridBg />
@@ -205,12 +205,12 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                     <div className="absolute inset-0 flex items-center px-12 md:px-[48px] pb-[60px] pt-[100px] z-10 pointer-events-none">
                                         <div className="max-w-[600px] pointer-events-auto">
                                             {slide.tag && (
-                                                <div className="hero-label inline-flex items-center gap-2 bg-[rgba(200,169,126,0.1)] border border-[rgba(200,169,126,0.2)] rounded-[20px] px-3 py-1.5 text-[10px] text-[#c8a97e] tracking-wider uppercase font-semibold mb-3">
+                                                <div className="hero-label inline-flex items-center gap-2 bg-[rgba(212,168,75,0.1)] border border-[rgba(212,168,75,0.2)] rounded-[20px] px-3 py-1.5 text-[10px] text-[#d4a84b] tracking-wider uppercase font-semibold mb-3">
                                                     {slide.tag}
                                                 </div>
                                             )}
-                                            <div className="hero-label flex items-center gap-2 text-[#c8a97e] text-[11px] font-semibold tracking-[0.2em] uppercase mb-5">
-                                                <span className="w-6 h-px bg-[#c8a97e]" />
+                                            <div className="hero-label flex items-center gap-2 text-[#d4a84b] text-[11px] font-semibold tracking-[0.2em] uppercase mb-5">
+                                                <span className="w-6 h-px bg-[#d4a84b]" />
                                                 {slide.subtitle}
                                             </div>
                                             <h1 className="hero-title hero-title-glow font-serif text-[56px] md:text-[70px] font-light leading-[0.95] text-[#f5f0eb] tracking-tight mb-5 whitespace-pre-line">
@@ -224,7 +224,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                             <div className="hero-cta flex items-center gap-4">
                                                 <Link
                                                     href={slide.button_link ?? '/products'}
-                                                    className="btn-glow inline-flex items-center gap-2 bg-[#c8a97e] text-[#0a0a0a] px-7 py-3 rounded-[50px] font-semibold text-[13px] tracking-wide hover:-translate-y-0.5 transition-all"
+                                                    className="btn-glow inline-flex items-center gap-2 bg-[#d4a84b] text-[#0a0a0a] px-7 py-3 rounded-[50px] font-semibold text-[13px] tracking-wide hover:-translate-y-0.5 transition-all"
                                                 >
                                                     {slide.button_text}
                                                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
@@ -246,7 +246,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                         </div>
                                     </div>
                                     <div
-                                        className="hero-accent-line absolute bottom-0 left-12 md:left-[48px] h-0.5 bg-gradient-to-r from-[#c8a97e] to-transparent"
+                                        className="hero-accent-line absolute bottom-0 left-12 md:left-[48px] h-0.5 bg-gradient-to-r from-[#d4a84b] to-transparent"
                                         style={{ width: i === current ? 120 : 0 }}
                                     />
                                 </div>
@@ -256,10 +256,10 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                         <nav className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 md:px-8 py-3 md:py-4 gap-4">
                             <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent pointer-events-none" />
                             <Link href="/" className="flex items-center z-10 shrink-0">
-                                <img src="/images/logo.png" alt="Rangla Charkha" className="h-7 md:h-9 w-auto" />
+                                <img src="/images/logo.png" alt="Rangla Charkha" className="h-16 md:h-20 w-auto" />
                             </Link>
                             <div className="hidden md:flex mx-auto gap-0.5 bg-white/[0.06] px-1.5 py-0.5 rounded-full border border-white/[0.08] backdrop-blur-xl z-10">
-                                <Link href="/" className={`hero-nav-link px-3 py-1 rounded-full text-[12px] font-medium transition ${isHome ? 'text-[#c8a97e] bg-[rgba(200,169,126,0.2)] border border-[rgba(200,169,126,0.2)] glow-pill' : 'text-white/45 hover:text-[#f5f0eb]'}`}>
+                                <Link href="/" className={`hero-nav-link px-3 py-1 rounded-full text-[12px] font-medium transition ${isHome ? 'text-[#d4a84b] bg-[rgba(212,168,75,0.2)] border border-[rgba(212,168,75,0.2)] glow-pill' : 'text-white/45 hover:text-[#f5f0eb]'}`}>
                                     Home
                                 </Link>
                                 <Link href="/categories" className="hero-nav-link px-3 py-1 rounded-full text-[12px] font-medium text-white/45 hover:text-[#f5f0eb] transition">
@@ -302,46 +302,13 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                         <path d="M16 10a4 4 0 0 1-8 0" />
                                     </svg>
                                     {cartCount > 0 && (
-                                        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#c8a97e] text-[#0a0a0a] text-[8px] font-bold flex items-center justify-center border-2 border-[#0a0a0a]">
+                                        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#d4a84b] text-[#0a0a0a] text-[8px] font-bold flex items-center justify-center border-2 border-[#0a0a0a]">
                                             {cartCount > 9 ? '9+' : cartCount}
                                         </span>
                                     )}
                                 </Link>
-                                <button
-                                    type="button"
-                                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMobileNavOpen((v) => !v); }}
-                                    className="md:hidden min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-white/[0.07] border border-white/[0.08] flex items-center justify-center text-white/45 hover:bg-white/[0.12] active:scale-95 transition cursor-pointer touch-manipulation"
-                                    aria-label="Menu"
-                                    aria-expanded={mobileNavOpen}
-                                >
-                                    {mobileNavOpen ? (
-                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                                    ) : (
-                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                                    )}
-                                </button>
                             </div>
                         </nav>
-                        {mobileNavOpen && (
-                            <div className="md:hidden fixed inset-0 z-[100] top-0 left-0 right-0" role="dialog" aria-modal="true" aria-label="Mobile menu">
-                                <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setMobileNavOpen(false)} aria-hidden />
-                                <div className="relative pt-14 px-4 pb-6 bg-[#141414] border-b border-white/10 flex flex-col gap-1">
-                                    <button type="button" onClick={() => setMobileNavOpen(false)} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 text-white/80 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Close menu">
-                                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                                    </button>
-                                    <Link href="/" className="px-5 py-3.5 text-base text-white/90 hover:bg-white/5 rounded-lg active:bg-white/10 min-h-[44px] flex items-center" onClick={() => setMobileNavOpen(false)}>Home</Link>
-                                    <Link href="/categories" className="px-5 py-3.5 text-base text-white/90 hover:bg-white/5 rounded-lg active:bg-white/10 min-h-[44px] flex items-center" onClick={() => setMobileNavOpen(false)}>Categories</Link>
-                                    <Link href="/products" className="px-5 py-3.5 text-base text-white/90 hover:bg-white/5 rounded-lg active:bg-white/10 min-h-[44px] flex items-center" onClick={() => setMobileNavOpen(false)}>Products</Link>
-                                    <Link href="/track" className="px-5 py-3.5 text-base text-white/90 hover:bg-white/5 rounded-lg active:bg-white/10 min-h-[44px] flex items-center" onClick={() => setMobileNavOpen(false)}>Tracking</Link>
-                                    {auth?.user ? (
-                                        <Link href="/dashboard" className="px-5 py-3.5 text-base text-[#c8a97e] hover:bg-white/5 rounded-lg active:bg-white/10 min-h-[44px] flex items-center" onClick={() => setMobileNavOpen(false)}>Account</Link>
-                                    ) : (
-                                        <Link href="/login" className="px-5 py-3.5 text-base text-[#c8a97e] hover:bg-white/5 rounded-lg active:bg-white/10 min-h-[44px] flex items-center" onClick={() => setMobileNavOpen(false)}>Login / Sign up</Link>
-                                    )}
-                                </div>
-                            </div>
-                        )}
-
                         <div className="absolute inset-0 z-[15] pointer-events-none">
                             <div className="hero-float-actions absolute top-1/2 left-5 -translate-y-1/2 flex flex-col gap-2.5 pointer-events-auto">
                                 <button
@@ -350,7 +317,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                     className={`hero-float-btn w-[38px] h-[38px] rounded-full border flex items-center justify-center transition ${
                                         liked
                                             ? 'text-[#ff6b8a] border-[rgba(255,107,138,0.3)] bg-[rgba(255,107,138,0.1)]'
-                                            : 'bg-white/[0.06] border-white/[0.08] text-white/45 hover:bg-[rgba(200,169,126,0.15)] hover:text-[#c8a97e] hover:border-[rgba(200,169,126,0.2)]'
+                                            : 'bg-white/[0.06] border-white/[0.08] text-white/45 hover:bg-[rgba(212,168,75,0.15)] hover:text-[#d4a84b] hover:border-[rgba(212,168,75,0.2)]'
                                     }`}
                                     title="Wishlist"
                                 >
@@ -360,7 +327,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                 </button>
                                 <button
                                     type="button"
-                                    className="hero-float-btn w-[38px] h-[38px] rounded-full bg-white/[0.06] border border-white/[0.08] text-white/45 hover:bg-[rgba(200,169,126,0.15)] hover:text-[#c8a97e] hover:border-[rgba(200,169,126,0.2)] flex items-center justify-center transition"
+                                    className="hero-float-btn w-[38px] h-[38px] rounded-full bg-white/[0.06] border border-white/[0.08] text-white/45 hover:bg-[rgba(212,168,75,0.15)] hover:text-[#d4a84b] hover:border-[rgba(212,168,75,0.2)] flex items-center justify-center transition"
                                     title="Share"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -380,7 +347,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                         type="button"
                                         onClick={() => goTo(i)}
                                         className={`hero-thumb w-[52px] h-[70px] rounded-[10px] overflow-hidden border-[1.5px] transition-all ${
-                                            i === current ? 'border-[#c8a97e] opacity-100 shadow-[0_0_20px_rgba(200,169,126,0.3)]' : 'border-transparent opacity-45 hover:opacity-80 hover:scale-105'
+                                            i === current ? 'border-[#d4a84b] opacity-100 shadow-[0_0_20px_rgba(212,168,75,0.3)]' : 'border-transparent opacity-45 hover:opacity-80 hover:scale-105'
                                         }`}
                                     >
                                         <img src={slide.image || ''} alt="" className="w-full h-full object-cover object-[center_top] brightness-80" />
@@ -393,7 +360,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                     <span className="text-[#f5f0eb] text-xl">{String(current + 1).padStart(2, '0')}</span> / {String(totalSlides).padStart(2, '0')}
                                 </span>
                                 <div className="w-[120px] h-px bg-white/[0.12] rounded overflow-hidden">
-                                    <div id="heroProgressFill" className="h-full bg-[#c8a97e] transition-[width] duration-100 ease-linear" style={{ width: '0%' }} />
+                                    <div id="heroProgressFill" className="h-full bg-[#d4a84b] transition-[width] duration-100 ease-linear" style={{ width: '0%' }} />
                                 </div>
                             </div>
 
@@ -404,7 +371,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                         type="button"
                                         onClick={() => goTo(i)}
                                         className={`hero-dot h-[3px] rounded-sm transition-all duration-300 ${
-                                            i === current ? 'bg-[#c8a97e] w-8' : 'bg-white/20 w-4'
+                                            i === current ? 'bg-[#d4a84b] w-8' : 'bg-white/20 w-4'
                                         }`}
                                     />
                                 ))}
@@ -424,7 +391,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                 <button
                                     type="button"
                                     onClick={() => goTo(current - 1)}
-                                    className="hero-arrow w-10 h-10 rounded-full border border-white/[0.08] bg-white/[0.05] text-white/45 flex items-center justify-center hover:bg-[rgba(200,169,126,0.15)] hover:border-[rgba(200,169,126,0.3)] hover:text-[#c8a97e] hover:scale-105 hover:shadow-[0_0_20px_rgba(200,169,126,0.2)] transition"
+                                    className="hero-arrow w-10 h-10 rounded-full border border-white/[0.08] bg-white/[0.05] text-white/45 flex items-center justify-center hover:bg-[rgba(212,168,75,0.15)] hover:border-[rgba(212,168,75,0.3)] hover:text-[#d4a84b] hover:scale-105 hover:shadow-[0_0_20px_rgba(212,168,75,0.2)] transition"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                         <polyline points="15 18 9 12 15 6" />
@@ -433,7 +400,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                 <button
                                     type="button"
                                     onClick={() => goTo(current + 1)}
-                                    className="hero-arrow w-10 h-10 rounded-full border border-white/[0.08] bg-white/[0.05] text-white/45 flex items-center justify-center hover:bg-[rgba(200,169,126,0.15)] hover:border-[rgba(200,169,126,0.3)] hover:text-[#c8a97e] hover:scale-105 hover:shadow-[0_0_20px_rgba(200,169,126,0.2)] transition"
+                                    className="hero-arrow w-10 h-10 rounded-full border border-white/[0.08] bg-white/[0.05] text-white/45 flex items-center justify-center hover:bg-[rgba(212,168,75,0.15)] hover:border-[rgba(212,168,75,0.3)] hover:text-[#d4a84b] hover:scale-105 hover:shadow-[0_0_20px_rgba(212,168,75,0.2)] transition"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                         <polyline points="9 18 15 12 9 6" />
@@ -442,11 +409,11 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                             </div>
                         </div>
 
-                        <div className="hero-price-float absolute right-[90px] bottom-20 pointer-events-auto z-20">
-                            <div className="box-glow-gold bg-[rgba(8,8,8,0.75)] border border-[rgba(200,169,126,0.2)] rounded-[18px] p-4 backdrop-blur-2xl min-w-[145px]">
+                        <div className="hero-price-float absolute right-[90px] bottom-20 pointer-events-auto z-20 hidden md:flex">
+                            <div className="box-glow-gold bg-[rgba(8,8,8,0.75)] border border-[rgba(212,168,75,0.2)] rounded-[18px] p-4 backdrop-blur-2xl min-w-[145px]">
                                 <div className="text-[10px] text-white/45 tracking-widest uppercase mb-1.5">Starting from</div>
                                 <div className="font-serif text-[40px] font-light text-[#f5f0eb] leading-none">
-                                    <sup className="text-[18px] text-[#c8a97e] align-super">Rs</sup>
+                                    <sup className="text-[18px] text-[#d4a84b] align-super">Rs</sup>
                                     <span>{priceDisplay}</span>
                                     <span className="text-xl text-white/45">{priceDec}</span>
                                 </div>
@@ -456,7 +423,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                             ? `/products/${currentSlide.product_slug}`
                                             : (currentSlide?.button_link ?? '/products')
                                     }
-                                    className="btn-glow mt-3.5 w-full bg-[#c8a97e] border-none rounded-[10px] py-2 px-3.5 text-[#0a0a0a] font-sans text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 hover:bg-[#e8c99e] hover:-translate-y-0.5 transition-all"
+                                    className="btn-glow mt-3.5 w-full bg-[#d4a84b] border-none rounded-[10px] py-2 px-3.5 text-[#0a0a0a] font-sans text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 hover:bg-[#e8c99e] hover:-translate-y-0.5 transition-all"
                                 >
                                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                                         <line x1="12" y1="5" x2="12" y2="19" />
@@ -505,7 +472,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                     </Link>
                                 ))
                             ) : (
-                                <Link href="/categories" className="col-span-2 md:col-span-3 flex flex-col items-center justify-center py-12 rounded-lg border border-white/10 text-white/50 hover:text-[#c8a97e] hover:border-[#c8a97e]/30 transition premium-section-reveal">
+                                <Link href="/categories" className="col-span-2 md:col-span-3 flex flex-col items-center justify-center py-12 rounded-lg border border-white/10 text-white/50 hover:text-[#d4a84b] hover:border-[#d4a84b]/30 transition premium-section-reveal">
                                     <span className="text-sm font-medium">View all categories</span>
                                     <svg className="w-5 h-5 mt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                                 </Link>
@@ -526,7 +493,7 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                             <h2 className="section-title mb-1">Featured Collection</h2>
                             <p className="text-white/45 text-sm">Handpicked pieces for the modern woman.</p>
                         </div>
-                        <Link href="/products" className="btn-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#c8a97e] text-[#0a0a0a] text-sm font-semibold hover:bg-[#e8c99e] transition shrink-0">
+                        <Link href="/products" className="btn-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#d4a84b] text-[#0a0a0a] text-sm font-semibold hover:bg-[#e8c99e] transition shrink-0">
                             View All Products
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                         </Link>
@@ -613,13 +580,13 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                         </p>
                         <div className="flex flex-wrap justify-center gap-6 premium-section-reveal">
                             <span className="flex items-center gap-2 text-white/45 text-sm">
-                                <span className="w-8 h-px bg-[#c8a97e]/50" /> Handcrafted
+                                <span className="w-8 h-px bg-[#d4a84b]/50" /> Handcrafted
                             </span>
                             <span className="flex items-center gap-2 text-white/45 text-sm">
-                                <span className="w-8 h-px bg-[#c8a97e]/50" /> Premium Fabrics
+                                <span className="w-8 h-px bg-[#d4a84b]/50" /> Premium Fabrics
                             </span>
                             <span className="flex items-center gap-2 text-white/45 text-sm">
-                                <span className="w-8 h-px bg-[#c8a97e]/50" /> Authentic Heritage
+                                <span className="w-8 h-px bg-[#d4a84b]/50" /> Authentic Heritage
                             </span>
                         </div>
                     </div>
@@ -635,9 +602,9 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                             <input
                                 type="email"
                                 placeholder="Your email address"
-                                className="flex-1 px-5 py-3.5 rounded-full bg-white/5 border border-white/10 text-[#f5f0eb] placeholder:text-white/40 focus:outline-none focus:border-[#c8a97e]/50 focus:ring-1 focus:ring-[#c8a97e]/30 transition"
+                                className="flex-1 px-5 py-3.5 rounded-full bg-white/5 border border-white/10 text-[#f5f0eb] placeholder:text-white/40 focus:outline-none focus:border-[#d4a84b]/50 focus:ring-1 focus:ring-[#d4a84b]/30 transition"
                             />
-                            <button type="submit" className="btn-glow px-8 py-3.5 rounded-full bg-[#c8a97e] text-[#0a0a0a] font-semibold text-sm hover:bg-[#e8c99e] transition shrink-0">
+                            <button type="submit" className="btn-glow px-8 py-3.5 rounded-full bg-[#d4a84b] text-[#0a0a0a] font-semibold text-sm hover:bg-[#e8c99e] transition shrink-0">
                                 Subscribe
                             </button>
                         </form>
@@ -655,27 +622,28 @@ export default function Home({ slides, categories = [], featuredProducts, auth, 
                                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                                 </div>
                                 <div className="font-semibold text-white/90 text-sm">Email</div>
-                                <a href="mailto:hello@ranglacharkha.com" className="text-[#c8a97e] text-sm hover:text-[#e8c99e] transition no-underline">hello@ranglacharkha.com</a>
+                                <a href="mailto:hello@ranglacharkha.com" className="text-[#d4a84b] text-sm hover:text-[#e8c99e] transition no-underline">hello@ranglacharkha.com</a>
                             </div>
                             <div className="premium-contact-item premium-section-reveal" style={{ transitionDelay: '0.1s' }}>
                                 <div className="premium-contact-icon">
                                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                                 </div>
                                 <div className="font-semibold text-white/90 text-sm">Phone</div>
-                                <a href="tel:+923001234567" className="text-[#c8a97e] text-sm hover:text-[#e8c99e] transition no-underline">+92 300 1234567</a>
+                                <a href="tel:+923001234567" className="text-[#d4a84b] text-sm hover:text-[#e8c99e] transition no-underline">+92 300 1234567</a>
                             </div>
                             <div className="premium-contact-item premium-section-reveal" style={{ transitionDelay: '0.2s' }}>
                                 <div className="premium-contact-icon">
                                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                 </div>
                                 <div className="font-semibold text-white/90 text-sm">Address</div>
-                                <span className="text-[#c8a97e] text-sm">Lahore, Pakistan</span>
+                                <span className="text-[#d4a84b] text-sm">Lahore, Pakistan</span>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <Footer />
+                <MobileBottomBar cartCount={cartCount} auth={auth} />
         </>
     );
 }
